@@ -391,6 +391,8 @@ h1,h2,h3,.sheet h3,.done h2{letter-spacing:-0.02em}
 .promo p .s{display:none}
 @container (max-width:240px){.promo p .l{display:none}.promo p .s{display:inline}}
 
+.scr.homew{background:#fff}
+.scr.homew .ghost{background:#F2F4F6}
 .dcard{word-break:keep-all;overflow-wrap:break-word;margin:0 16px 12px;min-height:84px;border-radius:16px;background:#F2F4F6;display:flex;gap:12px;align-items:center;padding:8px 14px;box-sizing:border-box}
 .dcard .mi{width:56px;flex:none;display:flex;justify-content:center}
 .dcard .mi img{width:40px;height:40px;object-fit:contain}
@@ -398,8 +400,7 @@ h1,h2,h3,.sheet h3,.done h2{letter-spacing:-0.02em}
 .dcard .l{font-size:14px;line-height:1.3;font-weight:600;color:#1E7A56}
 .dcard .h{font-size:23px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:#191C20}
 .dcard .d{font-size:15px;line-height:1.3;color:#3D434B;margin-top:2px}
-#live.z160 .dcard,.dev.z200 .dcard{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}
-#live.z160 .dcard .mi,.dev.z200 .dcard .mi{width:auto}
+@container (max-width:300px){.dcard{padding:12px 14px}.dcard .mi{display:none}}
 .s0c h3{font-size:17px;margin:28px 0 6px}
 .s0c .cap{color:var(--ink-2,#5B636D);font-size:14px;margin:0 0 10px}
 .s0c .pts{margin:12px 0 0;padding-left:20px}
@@ -785,7 +786,7 @@ flowchart TD
       <tbody>
         <tr><th>큰 글자</th><td>시스템 글자 크기를 따라 세 줄 모두 커져요. <b>줄을 숨기거나 배치를 바꾸지 않아요</b> (공통 규칙 12/3)</td></tr>
         <tr><th>최대 크기</th><td>제목 40, 윗줄 · 설명 30까지 커져요 (공통 규칙 MB-CR-5). 맬랑이는 40 그대로</td></tr>
-        <tr><th>좁은 화면</th><td>카드 폭이 240보다 좁으면(화면 확대 160% 이상 등) 맬랑이를 위에, 글을 아래에 쌓아 글 칸을 넓혀요. 맬랑이 크기 · 글 순서는 그대로예요</td></tr>
+        <tr><th>좁은 화면</th><td>화면 폭이 300 이하이면(화면 확대 130% 이상 등) 4기 배너가 아이콘을 빼는 것과 같이 맬랑이를 빼고, 글을 카드 폭 전체에 써요. 카드 모양 · 자리 · 문구는 그대로예요</td></tr>
         <tr><th>줄바꿈</th><td>줄이 꽉 차면 그 자리 띄어쓰기에서 다음 줄로 내려가요. 낱말 중간에서는 끊지 않아요(keep-all). 미리 줄을 나누거나 '…'로 자르지 않아요 (공통 규칙 12/10)</td></tr>
         <tr><th>높이</th><td>최소 84. 줄이 늘면 카드가 길어지고 아래 '나의 걸음 수'부터 함께 내려가요. 홈은 원래 내려 보는 화면이라 글자를 줄이지 않아요</td></tr>
         <tr><th>다크 모드</th><td>바탕 #2C3137 · 윗줄 #6FCBA4 · 제목 #F2F4F6 · 설명 #C9CED4 (디자인 시스템 다크 토큰). 앱이 다크 모드를 지원할 때만</td></tr>
@@ -1410,7 +1411,7 @@ function appbar(t,act,step){return '<div class="appbar"><button class="back" typ
 function toast(msg,bottom){return msg?'<div class="toast" role="status" style="bottom:'+bottom+'px">'+msg+'</div>':''}
 
 function home(s){
-  return '<div class="scr"><div class="body">'+
+  return '<div class="scr homew"><div class="body">'+
    '<div class="home-head"><span>맬리브레인</span>'+ICON.bell+'</div>'+
    (s.rb&&!s.legacy?'<div class="dcard" role="status" aria-label="4기 신청을 마쳤어요. 27년 2월부터 시작해요. 그전까지 두뇌활동으로 연습해 보세요."><span class="mi"><img src="'+MALLANGI_SMILE+'" alt=""></span><span class="tx"><span class="l">4기 신청을 마쳤어요</span><span class="h">27년 2월부터 시작해요</span><span class="d">그전까지 두뇌활동으로 연습해 보세요</span></span></div>'
    :s.rb?'<button class="banner" type="button" data-act="report" aria-label="3기 리포트 보러가기. 242일 두뇌운동 기록이 나왔어요">'+
@@ -1678,7 +1679,7 @@ var SCR={
  'S0-C':{p:'[12/16 추가] 4기 신청을 마친 분 홈 맨 위에 시작 시기를 계속 보여 줍니다. 신청 뒤 언제 시작하는지 안내가 없어 보건소로 문의가 많았습니다(인천남동구 보건소 요청). 누르는 곳이 없는 안내라 디자인 시스템 2.3의 상태 카드로 그리고, 크기 · 자리는 4기 배너와 같게 맞췄습니다.',
    el:['① 카드: 폭 화면 − 32 (좌우 16) · 높이 84 (최소) · 모서리 16 · 좌우 안쪽 14 · 위아래 안쪽 8 · 바탕 #F2F4F6 · 그림자 · 테두리 없음 · 로고와 16, 아래 카드와 16','② 맬랑이 smile 40 × 40 · 왼쪽 56 칸 가운데 (배너 아이콘 칸과 같은 자리) · 세로 가운데 · 글과 12','③ 윗줄 “4기 신청을 마쳤어요” 14 · 600 · #1E7A56 · 대비 4.79:1','④ 제목 “27년 2월부터 시작해요” 23 · 700 · #191C20 · 자간 −2% · 대비 15.51:1. 일 · 요일은 쓰지 않음 (12/16)','⑤ 설명 “그전까지 두뇌활동으로 연습해 보세요” 15 · 400 · #3D434B · 대비 9.06:1 · 제목과 2'],
    c:['DC-01','DC-02','DC-03'],
-   ex:['신청 경로 무관 APPLIED면 보임 (배너 · 시트 · 리포트 버튼 · 웹 · 보건소 접수, 신청서 없는 33명 포함)','27년 2월 1일 00:00(서버 시간)부터 없앰 → 리뉴얼 홈 기준','서버 설정 done_card.enabled로 끌 수 있음 (꺼지면 자리 비움)','홈 진입 조회 실패: 저장된 마지막 상태 유지, 없으면 자리 비움 (4기 배너 띄우지 않음) · 토스트 없음','큰 글자: 세 줄 모두 커지고 꽉 차면 띄어쓰기에서 줄바꿈(낱말 중간에서 끊지 않음). 줄을 숨기지 않음. 제목 40 · 나머지 30까지 (공통 규칙)','좁은 화면 (카드 폭 240 미만 · 화면 확대 160% 이상): 맬랑이를 위, 글을 아래로 쌓아 글 칸을 넓힘 (12/16)','3기 리포트는 내 정보 › 프로그램 진행 내역 › 3기 기록 보기','신청 취소 없음 (11/11)'],
+   ex:['신청 경로 무관 APPLIED면 보임 (배너 · 시트 · 리포트 버튼 · 웹 · 보건소 접수, 신청서 없는 33명 포함)','27년 2월 1일 00:00(서버 시간)부터 없앰 → 리뉴얼 홈 기준','서버 설정 done_card.enabled로 끌 수 있음 (꺼지면 자리 비움)','홈 진입 조회 실패: 저장된 마지막 상태 유지, 없으면 자리 비움 (4기 배너 띄우지 않음) · 토스트 없음','큰 글자: 세 줄 모두 커지고 꽉 차면 띄어쓰기에서 줄바꿈(낱말 중간에서 끊지 않음). 줄을 숨기지 않음. 제목 40 · 나머지 30까지 (공통 규칙)','좁은 화면 (화면 폭 300 이하 · 화면 확대 130% 이상): 4기 배너와 같은 규칙으로 맬랑이를 빼고 글을 카드 폭 전체에 씀. 카드 모양 · 자리 · 문구는 그대로 (12/16)','3기 리포트는 내 정보 › 프로그램 진행 내역 › 3기 기록 보기','신청 취소 없음 (11/11)'],
    sys:['cohort4_done_card_view (홈 진입마다 1번 · source · app_version · font_scale)','cohort4_status_check_fail (reason: timeout · aborted · left_home · http_error · parse_error)','홈 진입 · 다시 열기 · 탭 이동 때 GET apply-status (5초)']},
  'S0-R':{p:'[12/16 S0-C로 바뀜] 신청을 마친 사람에게는 4기 배너 대신 원래 있던 3기 리포트 배너를 다시 보여줍니다. 신청했는지 헷갈려 다시 누르는 일을 막습니다.',
    el:['기존 3기 리포트 배너 그대로 (변경 없음)','서브 “242일 두뇌운동 기록이 나왔어요” · 헤드라인 “3기 리포트 보러가기”'],c:[],
@@ -1904,7 +1905,8 @@ var HIST=[
  ['2026-12-16<small>S0-C</small>','카드 모양','—','디자인 시스템 2.3 상태 카드, 회색 바탕 #F2F4F6 · 그림자 없음 · 4기 배너와 같은 크기 (361 × 84, 모서리 16)','누르는 곳이 없는 안내. 홈 바탕이 흰색이라 회색 면으로 구분'],
  ['2026-12-16<small>S0-C</small>','카드 기간 · 동작','—','27년 1월 31일까지, 2월 1일부터 없앰(리뉴얼 홈 기준). 누르면 바뀌는 것 없음. 조회 실패 시 마지막 상태 유지','시작 뒤에는 “시작해요” 문구가 맞지 않음'],
  ['2026-12-16<small>S0-C</small>','시작일 표기 (카드)','“27년 2월 1일 (월)”','“27년 2월부터”, 일 · 요일 없음','D-N 표기는 쓰지 않음 (11/10 D-day 없음 유지)'],
- ['2026-12-16<small>S0-C</small>','화면 확대 200%','글 칸이 약 60으로 좁아져 한두 글자씩, 낱말 중간에서도 끊김','카드 폭 240 미만이면 맬랑이 위 · 글 아래로 쌓기, 낱말 단위 줄바꿈(keep-all)','김소리님 휴대폰 확인 (200%)']
+ ['2026-12-16<small>S0-C</small>','화면 확대 200%','글 칸이 약 60으로 좁아져 한두 글자씩, 낱말 중간에서도 끊김','화면 폭 300 이하이면 4기 배너처럼 맬랑이를 빼고 글을 카드 폭 전체에, 낱말 단위 줄바꿈(keep-all)','김소리님 휴대폰 확인 (200%)'],
+ ['2026-12-16<small>홈 목업</small>','홈 바탕색','회색 #F2F4F6 바탕 + 흰 카드','흰 바탕 + 회색 카드 (실제 앱 홈 캡처와 같게)','회색 바탕에서는 회색 신청 완료 카드(S0-C)가 묻혀 보였음. 김소리님 확인']
 ];
 
 /* 확인 필요 */
@@ -2101,7 +2103,7 @@ $('c-user').addEventListener('change',function(){ go('S0'); });
 $('c-rm').addEventListener('change',function(){ if(st.screen==='S2') go('S2'); });
 $('c-chg').addEventListener('change',function(){ document.body.classList.toggle('show-chg',this.checked); });
 document.body.classList.add('show-chg');
-$('c-z').addEventListener('change',function(){ var z=parseFloat(this.value)||1, l=$('live'); l.classList.toggle('zoomed',z>1); l.classList.toggle('z200',z===2); l.classList.toggle('z160',z>=1.6); l.style.zoom=z>1?z:''; l.style.width=z>1?(375/z)+'px':''; l.style.height=z>1?(812/z)+'px':''; draw(); });
+$('c-z').addEventListener('change',function(){ var z=parseFloat(this.value)||1, l=$('live'); l.classList.toggle('zoomed',z>1); l.classList.toggle('z200',z===2); l.style.zoom=z>1?z:''; l.style.width=z>1?(375/z)+'px':''; l.style.height=z>1?(812/z)+'px':''; draw(); });
 
 /* 화면 상태 13장 (갤러리 · 바로 가기 공용) · S3는 S2로 합침, S4는 1차 제외 */
 var GAL=[
